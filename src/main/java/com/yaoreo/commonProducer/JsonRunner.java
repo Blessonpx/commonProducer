@@ -13,7 +13,7 @@ public class JsonRunner implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        String jsonString = args.getOptionValues("spring.input.json1"); // Or use args.getOptionValues("spring.application.json")
+        String jsonString = args.getOptionValues("spring.input.json1").get(0); // Or use args.getOptionValues("spring.application.json")
         if (jsonString != null && !jsonString.isEmpty()) {
             // Map the JSON string to a Java object (POJO)
             MyData data = objectMapper.readValue(jsonString, MyData.class);
