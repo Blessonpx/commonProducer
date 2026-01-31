@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class MyData {
 
+    @JsonProperty("user_name")
     private String name;
+    @JsonProperty("user_role")
     private String role;
 
     // ✅ Required by Jackson
