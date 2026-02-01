@@ -25,7 +25,7 @@ public class ProtocolFactory implements ApplicationRunner {
             String protocolName= args.getOptionValues("protocol.name").get(0);
             //process protocol
             ProtocolProcessor processor = processors.get(protocolName);
-            if(processor==null){
+            if(processor!=null){
                 processor.queueNodeCreator();
             }
         }else{
