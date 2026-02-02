@@ -21,6 +21,9 @@ import java.io.BufferedReader;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
+import java.io.Reader;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 
 @Component("just1-prot")
