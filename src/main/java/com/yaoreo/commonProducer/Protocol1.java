@@ -41,9 +41,9 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             Path validCsvFilePath= Paths.get(filePath);
             //System.out.println(mappings);
 
-            String url4Token= config.get("token.url");
-            String url4Out= config.get("valid.url");
-            String inFlag= config.get("flag");
+            JsonNode url4Token= config.get("token.url");
+            JsonNode url4Out= config.get("valid.url");
+            JsonNode inFlag= config.get("flag");
         }else{
             // Exception Handling
             System.out.println("No Arguments for all"); 
