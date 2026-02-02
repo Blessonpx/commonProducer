@@ -86,6 +86,27 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
         }
     }
 */
+
+private ObjectNode applyMapping(JsonNode mappingNode, CSVRecord record) {
+    ObjectNode result = objectMapper.createObjectNode();
+
+    mappingNode.fields().forEachRemaining(entry -> {
+        String key = entry.getKey();
+        JsonNode value = entry.getValue();
+
+        if (value.isTextual() && value.asText().startsWith("${")) {
+            String column = value.asText()
+                    .replace("${", "")
+                    .replace("}", "");
+            result.put(key, record.get(column));
+        } else if (value.isObject()) {
+            result.set(key, applyMapping(value, record));
+        }
+    });
+
+    return result;
+}
+
     @Override
     public void run(ApplicationArguments args) throws Exception {
         if(args.containsOption("protocol.name") ){
