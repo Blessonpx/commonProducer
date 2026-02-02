@@ -10,10 +10,14 @@ import java.nio.file.Paths;
 import java.nio.file.Files;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
-
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Component("just1-prot")
 public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+
     public void queueNodeCreator(){
         System.out.println("Inside Protocol :-  just1-prot");
     }
