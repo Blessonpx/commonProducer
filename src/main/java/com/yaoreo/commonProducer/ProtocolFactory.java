@@ -33,7 +33,7 @@ public class ProtocolFactory implements ApplicationRunner {
             ProtocolProcessor processor = processors.get(protocolName);
             if(processor!=null){
                 processor.queueNodeCreator();
-                processor.run();
+                processor.run(args);
             }
         }else{
             // Exception Handling
