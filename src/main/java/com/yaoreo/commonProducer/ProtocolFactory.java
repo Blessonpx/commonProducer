@@ -34,7 +34,7 @@ public class ProtocolFactory implements ApplicationRunner {
             Path validFilePath= Paths.get(configFile);
             System.out.println("Valid Fielpath "+validFilePath);
             JsonNode config = objectMapper.readTree(validFilePath.toFile());
-            ArrayNode mappings = config.get("requiredColumns");
+            JsonNode mappings = config.get("requiredColumns");
             System.out.println(mappings);
             ProtocolProcessor processor = processors.get(protocolName);
             if(processor!=null){
