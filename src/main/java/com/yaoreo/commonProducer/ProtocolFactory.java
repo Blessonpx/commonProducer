@@ -6,6 +6,11 @@ import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yaoreo.commonProducer.ProtocolProcessor;
 import java.util.Map;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import com.fasterxml.jackson.databind.node.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+
 
 @Component
 public class ProtocolFactory implements ApplicationRunner {
@@ -24,6 +29,14 @@ public class ProtocolFactory implements ApplicationRunner {
         if(args.containsOption("protocol.name") ){
             String protocolName= args.getOptionValues("protocol.name").get(0);
             //process protocol
+            String configFile= args.getOptionValues("config.json").get(0);
+            Path validFilePath= Paths.get(configFile);
+            System.out.println("Valid Fielpath "+validFilePath);
+            JsonNode config = objectMapper.readTree(
+                Files.readString(Path.of(validFilePath))
+            );
+            ArrayNode mappings = config.get("requiredColumns");
+            System.out.println(mappings);
             ProtocolProcessor processor = processors.get(protocolName);
             if(processor!=null){
                 processor.queueNodeCreator();
