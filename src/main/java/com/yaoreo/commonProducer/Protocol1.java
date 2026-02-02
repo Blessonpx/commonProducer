@@ -72,9 +72,16 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             } else {
                 throw new IllegalArgumentException("requiredColumns must be an array of strings");
             }
-            if(queueNodeCreator(validCsvFilePath,requiredColumns)){
+            if(checkFileFormat(validCsvFilePath,requiredColumns)){
                 System.out.println("All required columns present in the csv file ");
-                
+                // Now read the CSV file line-by-line except the top line.
+                // Now post that form the JSON with help of the JSON configuration attached in the external JSON.
+                try (BufferedReader reader =Files.newBufferedReader(validCsvFilePath)){
+                    String inputLine;
+                    int lineNumber =0;
+                }catch(Exception e){
+                    System.err.println("Error while Iterating over file");
+                }
             }
         }else{
             // Exception Handling
