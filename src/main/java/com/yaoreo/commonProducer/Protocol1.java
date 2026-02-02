@@ -18,6 +18,9 @@ import java.util.List;
 import java.util.Set;
 import java.io.IOException;
 import java.io.BufferedReader;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 
 
 @Component("just1-prot")
@@ -29,6 +32,37 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
     public void queueNodeCreator(){
         System.out.println("Inside Protocol :-  just1-prot");
     }
+
+    public boolean checkFileFormat(Path csvFilePath, List<String> requiredColumns) {
+
+    Set<String> requiredHeaders = requiredColumns.stream()
+            .map(String::trim)
+            .map(String::toLowerCase)
+            .collect(Collectors.toSet());
+
+    try (Reader reader = Files.newBufferedReader(csvFilePath);
+         CSVParser parser = CSVFormat.DEFAULT
+                 .withFirstRecordAsHeader()
+                 .withTrim()
+                 .parse(reader)) {
+
+        Map<String, Integer> headerMap = parser.getHeaderMap();
+
+        Set<String> fileHeaders = headerMap.keySet().stream()
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .collect(Collectors.toSet());
+
+        return fileHeaders.containsAll(requiredHeaders);
+
+    } catch (IOException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
+/*
+
+
 
     public boolean checkFileFormat(Path csvFilePath,List<String> requiredColumns){
         Set<String> requiredHeaders = new HashSet<>(requiredColumns);
@@ -47,7 +81,7 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             return false; // On any read error, return false
         }
     }
-
+*/
     @Override
     public void run(ApplicationArguments args) throws Exception {
         if(args.containsOption("protocol.name") ){
