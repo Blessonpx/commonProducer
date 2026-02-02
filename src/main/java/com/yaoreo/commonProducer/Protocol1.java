@@ -30,11 +30,22 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
     public void run(ApplicationArguments args) throws Exception {
         if(args.containsOption("protocol.name") ){
             String configFile= args.getOptionValues("config.json").get(0);
+            // Get Config File 
             Path validFilePath= Paths.get(configFile);
             System.out.println("Valid Fielpath "+validFilePath);
+            // Fetch required Columns
             JsonNode config = objectMapper.readTree(validFilePath.toFile());
             JsonNode mappings = config.get("requiredColumns");
-            System.out.println(mappings);
+            // Get Input CSV File path 
+            String filePath= args.getOptionValues("file.path").get(0);
+            Path validCsvFilePath= Paths.get(filePath);
+            //System.out.println(mappings);
+
+            String url4Token= config.get("token.url");
+            String url4Out= config.get("valid.url");
+            String inFlag= config.get("flag");
+            String filePath= config.get("file.path");
+            
         }else{
             // Exception Handling
             System.out.println("No Arguments for all"); 
