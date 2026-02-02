@@ -40,7 +40,6 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             String filePath= args.getOptionValues("file.path").get(0);
             Path validCsvFilePath= Paths.get(filePath);
             //System.out.println(mappings);
-
             JsonNode url4Token= config.get("token.url");
             JsonNode url4Out= config.get("valid.url");
             JsonNode inFlag= config.get("flag");
