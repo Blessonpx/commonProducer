@@ -79,6 +79,11 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
                 try (BufferedReader reader =Files.newBufferedReader(validCsvFilePath)){
                     String inputLine;
                     int lineNumber =0;
+                    while((inputLine=reader.readLine())!=null){
+                        lineNumber++;
+                        if(lineNumber==1) continue;
+                        System.out.println(inputLine);
+                    }
                 }catch(Exception e){
                     System.err.println("Error while Iterating over file");
                 }
