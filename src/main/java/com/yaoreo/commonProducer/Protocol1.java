@@ -21,9 +21,22 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
     public void queueNodeCreator(){
         System.out.println("Inside Protocol :-  just1-prot");
     }
-
-    public boolean checkFileFormat(Path csvFilePath){
-        return true;
+    public boolean checkFileFormat(Path csvFilePath,List<String> requiredColumns){
+        Set<String> requiredHeaders = new HashSet<>(requiredColumns);
+        try{
+            String headerLine = Files.lines(csvFilePath).findFirst().orElse(null);
+            if (headerLine == null || headerLine.isEmpty()) {
+                return false; // Empty file or missing header
+            }
+            Set<String> fileHeaders = new HashSet<>();
+            for (String column : headerLine.split(",")) {
+                fileHeaders.add(column.trim());
+            }
+            return fileHeaders.containsAll(requiredHeaders);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false; // On any read error, return false
+        }
     }
 
     @Override
@@ -35,15 +48,27 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             System.out.println("Valid Fielpath "+validFilePath);
             // Fetch required Columns
             JsonNode config = objectMapper.readTree(validFilePath.toFile());
-            JsonNode mappings = config.get("requiredColumns");
+            JsonNode reqColumns = config.get("requiredColumns");
             // Get Input CSV File path 
             String filePath= args.getOptionValues("file.path").get(0);
             Path validCsvFilePath= Paths.get(filePath);
-            System.out.println(mappings);
+            //System.out.println(mappings);
             String url4Token= config.get("token.url").asText();
             String url4Out= config.get("valid.url").asText();
             String inFlag= config.get("flag").asText();
             System.out.println(url4Token+"|"+url4Out+"|"+inFlag);
+            // Check if the input file at input.file has valid columns 
+            List<String> requiredColumns = new ArrayList<>();
+            if (reqColumns != null && reqColumns.isArray()) {
+                for (JsonNode node : reqColumns) {
+                    requiredColumns.add(node.asText());
+                }
+            } else {
+                throw new IllegalArgumentException("requiredColumns must be an array of strings");
+            }
+            if(queueNodeCreator(validCsvFilePath,requiredColumns)){
+                System.out.println("All required columns present in the csv file ");
+            }
         }else{
             // Exception Handling
             System.out.println("No Arguments for all"); 
