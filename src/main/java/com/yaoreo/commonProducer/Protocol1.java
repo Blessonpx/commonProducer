@@ -43,6 +43,7 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             String url4Token= config.get("token.url").asText();
             String url4Out= config.get("valid.url").asText();
             String inFlag= config.get("flag").asText();
+            System.out.println(url4Token+"|"+url4Out+"|"+inFlag);
         }else{
             // Exception Handling
             System.out.println("No Arguments for all"); 
