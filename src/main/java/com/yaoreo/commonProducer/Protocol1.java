@@ -90,6 +90,8 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
                 }catch(Exception e){
                     System.err.println("Error while Iterating over file");
                 }
+            }else{
+                System.err.println("Error in FIle ");
             }
         }else{
             // Exception Handling
