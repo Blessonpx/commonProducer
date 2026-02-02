@@ -101,6 +101,8 @@ private ObjectNode applyMapping(JsonNode mappingNode, CSVRecord record) {
             result.put(key, record.get(column));
         } else if (value.isObject()) {
             result.set(key, applyMapping(value, record));
+        }else {
+            result.set(key, value);
         }
     });
 
