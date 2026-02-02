@@ -7,5 +7,5 @@ import java.util.List;
 public interface ProtocolProcessor{
     void queueNodeCreator();
     boolean checkFileFormat(Path csvFilePath,List<String> requiredColumns);
-    void run(ApplicationArguments args)  throws Exception ;
+    //void run(ApplicationArguments args)  throws Exception ;
 }
