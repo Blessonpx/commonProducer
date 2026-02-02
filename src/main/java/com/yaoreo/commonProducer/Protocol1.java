@@ -113,9 +113,25 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
                 throw new IllegalArgumentException("requiredColumns must be an array of strings");
             }
             if(checkFileFormat(validCsvFilePath,requiredColumns)){
-                System.out.println("All required columns present in the csv file ");
+                //Use CSV Commons to parse rather than line by Line Conversion
+                JsonNode json1 = config.get("json1");
+
+
+                ArrayNode outputArray = objectMapper.createArrayNode();
+                try (Reader reader = Files.newBufferedReader(validCsvFilePath);
+                CSVParser parser = CSVFormat.DEFAULT.withFirstRecordAsHeader().parse(reader)) {
+                    // use parser here
+                    for (CSVRecord record : parser) {
+                        ObjectNode jsonObject = applyMapping(json1, record);
+                        outputArray.add(jsonObject);
+                    }
+                }
+                System.out.println(outputArray);
+                // System.out.println("All required columns present in the csv file ");
                 // Now read the CSV file line-by-line except the top line.
                 // Now post that form the JSON with help of the JSON configuration attached in the external JSON.
+
+                /*
                 try (BufferedReader reader =Files.newBufferedReader(validCsvFilePath)){
                     String inputLine;
                     int lineNumber =0;
@@ -127,6 +143,7 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
                 }catch(Exception e){
                     System.err.println("Error while Iterating over file");
                 }
+                */
             }else{
                 System.err.println("Error in FIle ");
             }
