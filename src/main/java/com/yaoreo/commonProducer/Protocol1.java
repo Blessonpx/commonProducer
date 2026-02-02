@@ -44,8 +44,6 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             String url4Token= config.get("token.url");
             String url4Out= config.get("valid.url");
             String inFlag= config.get("flag");
-            String filePath= config.get("file.path");
-            
         }else{
             // Exception Handling
             System.out.println("No Arguments for all"); 
