@@ -39,7 +39,7 @@ public class Protocol1 implements ProtocolProcessor,ApplicationRunner{
             // Get Input CSV File path 
             String filePath= args.getOptionValues("file.path").get(0);
             Path validCsvFilePath= Paths.get(filePath);
-            //System.out.println(mappings);
+            System.out.println(mappings);
             String url4Token= config.get("token.url").asText();
             String url4Out= config.get("valid.url").asText();
             String inFlag= config.get("flag").asText();
