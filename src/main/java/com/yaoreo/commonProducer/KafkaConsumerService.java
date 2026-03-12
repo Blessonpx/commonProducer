@@ -16,7 +16,7 @@ public class KafkaConsumerService {
         System.out.println("Processing message...");
 
         // Simulate processing
-        Thread.sleep(10 * 60 * 1000); // 10 minutes
+        Thread.sleep(3 * 60 * 1000); // 10 minutes
 
         System.out.println("Finished processing message: " + message);
     }
