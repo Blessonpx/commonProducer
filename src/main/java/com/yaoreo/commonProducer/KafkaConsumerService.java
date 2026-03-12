@@ -7,7 +7,8 @@ import org.springframework.stereotype.Service;
 public class KafkaConsumerService {
 
     @KafkaListener(
-            topics = "${kafka.consumer.topic}"
+            topics = "${kafka.consumer.topic}",
+            groupId = "inline-worker-group"
     )
     public void processMessage(String message) throws InterruptedException {
 
